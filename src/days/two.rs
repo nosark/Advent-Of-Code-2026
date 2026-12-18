@@ -67,8 +67,7 @@ mod tests {
 
         #[test]
         fn part_one_final() {
-            let input = PUZZLE_INPUT.trim();
-            let result = solve_part_one(input).expect("failed to get distance for Puzzle Input!");
+            let result = solve_part_one(PUZZLE_INPUT).expect("failed to get distance for Puzzle Input!");
             assert_eq!(result, 3743);
         }
     }
