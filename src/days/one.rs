@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::error::Error;
-pub const INPUT: &str = include_str!("../../../inputs/day_one.txt");
-pub const EXAMPLE_INPUT: &str = include_str!("../../../inputs/ex_day_one.txt");
+pub const INPUT: &str = include_str!("../../inputs/day_one.txt");
+pub const EXAMPLE_INPUT: &str = include_str!("../../inputs/ex_day_one.txt");
 
 fn build_frequency_counter(input: &str) -> Result<HashMap<i32, i32>, Box<dyn Error>> {
     let mut freq_ctr = HashMap::<i32, i32>::new();
@@ -19,8 +19,8 @@ pub fn part_one_solve(input: &str) -> Result<i32, Box<dyn Error>> {
     gizmos.select_nth_unstable_by(3, |a, b| b.1.cmp(&a.1));
     gizmos.truncate(3);
 
-    for i in 0..gizmos.len() {
-        product *= gizmos[i].0;
+    for gizmo in &gizmos {
+        product *= gizmo.0;
     }
     Ok(product)
 }
